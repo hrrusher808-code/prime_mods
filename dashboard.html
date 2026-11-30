@@ -904,7 +904,7 @@
 
           <div class="text-slate-300 flex items-center justify-between">
             <span class="text-slate-400">SELLER NAME -</span>
-            <span id="preview-seller" class="text-yellow-300 font-semibold font-mono">JAAT OP OFFICIAL</span>
+            <span id="preview-seller" class="text-yellow-300 font-semibold font-mono">PRIME MODS</span>
           </div>
 
           <div class="text-slate-300 flex items-center justify-between">
@@ -1538,7 +1538,7 @@
       }
       if (keyElem) keyElem.innerText = data.key || "";
       if (validityElem) validityElem.innerText = data.validity || "Permanent / Lifetime";
-      if (sellerElem) sellerElem.innerText = data.seller || "JAAT OP OFFICIAL";
+      if (sellerElem) sellerElem.innerText = data.seller || "PRIME MODS";
       if (tgElem) tgElem.innerText = data.officialTg || "@PRIME_MODSX";
 
       if (creditsRow && creditsElem) {
@@ -1635,7 +1635,7 @@
 
       const success = await saveNewKey(keyName, tier, durationVal, "1", "Quick generated key", "");
       if (success) {
-        const sellerName = session.role === 'owner' ? 'JAAT OP OFFICIAL' : session.key;
+        const sellerName = session.role === 'owner' ? 'PRIME MODS' : session.key;
         const validityStr = calculateExpiryTargetDate(durationVal);
         showKeyCreatedModal({
           modalTitle: "KEY CREATED SUCCESSFULLY",
@@ -1685,7 +1685,7 @@
       submitBtn.innerText = "COMMIT & GENERATE KEY";
 
       if (success) {
-        const sellerName = seller || (session.role === 'owner' ? 'JAAT OP OFFICIAL' : session.key);
+        const sellerName = seller || (session.role === 'owner' ? 'PRIME MODS' : session.key);
         const validityStr = calculateExpiryTargetDate(durationVal);
 
         showKeyCreatedModal({
@@ -1724,7 +1724,7 @@
             expires: isLifetime ? "Never" : "Not Activated",
             deviceLimit: deviceLimit,
             notes: notes,
-            seller: seller || (session.role === 'owner' ? 'JAAT OP OFFICIAL' : session.key)
+            seller: seller || (session.role === 'owner' ? 'PRIME MODS' : session.key)
           })
         });
 
@@ -1938,7 +1938,7 @@
             key: rKey,
             credits: `${credits} Keys`,
             validity: validityStr,
-            seller: session.role === 'owner' ? 'JAAT OP OFFICIAL' : session.key,
+            seller: session.role === 'owner' ? 'PRIME MODS' : session.key,
             officialTg: "@PRIME_MODSX"
           });
 
