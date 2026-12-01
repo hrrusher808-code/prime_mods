@@ -157,19 +157,16 @@
       }
 
       btn.disabled = true;
-      btnText.innerText = "STARTING SESSION...";
+      btnText.innerText = "STARTING Z1 SESSION...";
 
-      try {
-        // Register verified pre-claim session on worker (Prevents bypass bots & direct link sharing!)
-        await fetch(`${CONFIG.workerUrl}/api/init_free_session`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ t: Date.now() })
-        }).catch(() => {});
-      } catch(e) {}
+      const params = new URLSearchParams(window.location.search);
+      const hwid = (params.get('hwid') || '').trim();
+      const startUrl = hwid
+        ? `${CONFIG.workerUrl}/start_get_key?hwid=${encodeURIComponent(hwid)}`
+        : `${CONFIG.workerUrl}/start_get_key`;
 
       btnText.innerText = "OPENING SHORTENER...";
-      window.location.href = shortenerUrl;
+      window.location.href = startUrl;
     }
 
     initPage();
