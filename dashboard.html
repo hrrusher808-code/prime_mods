@@ -726,23 +726,18 @@
                 <p class="text-[10px] text-slate-400 mt-1">This is the VPLink URL opened in Chrome when users tap <strong class="text-emerald-400">GET KEY (FREE 24H)</strong> in the app.</p>
               </div>
 
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+              <div class="pt-1">
                 <div>
                   <label class="block text-[11px] font-semibold text-slate-300 uppercase tracking-wider mb-1">Anti-Bypass Passphrase Secret</label>
                   <input type="text" id="setting-free-key-secret" oninput="updateEarnlinksPreview()" value="JAAT_FREE_PASS_2026" placeholder="e.g. JAAT_FREE_PASS_2026" class="w-full bg-slate-950 border border-slate-800 focus:border-emerald-400 rounded-xl px-3.5 py-2 text-xs text-emerald-300 font-mono">
                   <p class="text-[9px] text-slate-500 mt-0.5">Secret pass appended to Earnlinks target URL: <code class="text-emerald-400">?pass=...</code></p>
-                </div>
-                <div>
-                  <label class="block text-[11px] font-semibold text-slate-300 uppercase tracking-wider mb-1">IP Cooldown Window (Hours)</label>
-                  <input type="number" id="setting-free-key-cooldown" value="24" min="1" max="168" class="w-full bg-slate-950 border border-slate-800 focus:border-emerald-400 rounded-xl px-3.5 py-2 text-xs text-emerald-300 font-mono">
-                  <p class="text-[9px] text-slate-500 mt-0.5">Blocks bot key-farming: 1 key per IP per X hours (Default: 24h).</p>
                 </div>
               </div>
 
               <div class="p-3 bg-black/60 rounded-xl border border-slate-800 text-[10px] text-slate-400 space-y-1">
                 <div class="text-slate-300 font-bold">🔗 Earnlinks Final Destination URL (Copy this exact link into Earnlinks):</div>
                 <div class="font-mono text-cyan-400 select-all break-all" id="preview-earnlinks-dest">https://jaat-auth.hrrusher808.workers.dev/get_free_key?pass=JAAT_FREE_PASS_2026</div>
-                <div class="text-[9px] text-emerald-400/90">✓ Z1 Anti-Bypass Guard: Requires signed HttpOnly session from /start_get_key + 10s min shortener time + secret pass + IP/UA binding + Sec-Fetch-Site check. Direct/shared/bot visits are blocked!</div>
+                <div class="text-[9px] text-emerald-400/90">✓ Z1 Anti-Bypass Guard: Requires verified session from /start_get_key + 10s min shortener time + secret pass + Sec-Fetch-Site check. Direct/shared/bot visits are blocked!</div>
               </div>
             </div>
 
@@ -1034,7 +1029,6 @@
           document.getElementById('setting-free-key-secret').value = s.freeKeySecret;
           updateEarnlinksPreview();
         }
-        if (document.getElementById('setting-free-key-cooldown') && s.freeKeyCooldownHours !== undefined) document.getElementById('setting-free-key-cooldown').value = s.freeKeyCooldownHours;
 
         if (document.getElementById('setting-enable-floating') && s.enableFloating !== undefined) document.getElementById('setting-enable-floating').value = s.enableFloating ? 'true' : 'false';
         if (document.getElementById('setting-enable-neck') && s.enableNeck !== undefined) document.getElementById('setting-enable-neck').value = s.enableNeck ? 'true' : 'false';
@@ -1939,7 +1933,6 @@
       const outdatedMsg = document.getElementById('setting-outdated-msg') ? document.getElementById('setting-outdated-msg').value.trim() : '';
       const getKeyUrl = document.getElementById('setting-get-key-url') ? document.getElementById('setting-get-key-url').value.trim() : '';
       const freeKeySecret = document.getElementById('setting-free-key-secret') ? document.getElementById('setting-free-key-secret').value.trim() : 'JAAT_FREE_PASS_2026';
-      const freeKeyCooldown = document.getElementById('setting-free-key-cooldown') ? parseInt(document.getElementById('setting-free-key-cooldown').value) || 24 : 24;
 
       const enableFloating = document.getElementById('setting-enable-floating') ? document.getElementById('setting-enable-floating').value === 'true' : true;
       const enableNeck = document.getElementById('setting-enable-neck') ? document.getElementById('setting-enable-neck').value === 'true' : true;
@@ -1972,7 +1965,6 @@
               updateUrl: updateUrl,
               getKeyUrl: getKeyUrl,
               freeKeySecret: freeKeySecret,
-              freeKeyCooldownHours: freeKeyCooldown,
               outdatedMsg: outdatedMsg,
               enableFloating: enableFloating,
               enableNeck: enableNeck,
