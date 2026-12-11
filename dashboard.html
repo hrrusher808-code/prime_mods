@@ -524,6 +524,9 @@
 
             <!-- OWNER ONLY: Bulk Delete Keys Buttons -->
             <div id="owner-keys-bulk-actions" class="items-center gap-2 hidden">
+              <button onclick="actionDeleteKeyList()" class="px-3.5 py-2 bg-purple-50 hover:bg-purple-500 text-purple-700 hover:text-white border border-purple-200 text-xs font-bold rounded-xl transition-all flex items-center gap-1.5 cursor-pointer" title="Paste specific keys to delete">
+                <span>Delete List</span>
+              </button>
               <button onclick="actionDeleteExpiredKeys()" class="px-3.5 py-2 bg-amber-50 hover:bg-amber-500 text-amber-700 hover:text-white border border-amber-200 text-xs font-bold rounded-xl transition-all flex items-center gap-1.5 cursor-pointer" title="Delete all expired keys at once">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                 <span>Delete Expired</span>
@@ -1943,6 +1946,30 @@
     // =========================================================================
     // BULK ACTIONS (OWNER ONLY): DELETE EXPIRED & DELETE ALL
     // =========================================================================
+    async function actionDeleteKeyList() {
+      if (!session || !session.isOwner) {
+        alert("Permission denied. Owner privileges required.");
+        return;
+      }
+      const raw = prompt("Paste key(s) to delete (comma or space/newline separated):");
+      if (!raw || !raw.trim()) return;
+      const keys = raw.split(/[\r\n,\s]+/).map(k => k.trim()).filter(Boolean);
+      if (keys.length === 0) return;
+
+      try {
+        const res = await fetch(`${CONFIG.workerUrl}/admin/delete_bulk_keys`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ adminKey: session.key, mode: "list", keys })
+        });
+        const data = await res.json();
+        alert(data.message || `Deleted ${data.count || 0} key(s).`);
+      } catch (e) {
+        alert("Worker offline or error: " + e.message);
+      }
+      refreshData();
+    }
+
     async function actionDeleteExpiredKeys() {
       if (!session || !session.isOwner) {
         alert("Permission denied. Owner privileges required.");
