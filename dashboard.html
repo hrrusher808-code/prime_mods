@@ -222,6 +222,10 @@
           </button>
 
           <div class="px-3.5 pt-3 pb-1.5 text-[10px] uppercase tracking-wider text-[#a06ab5] font-bold">System</div>
+          <button onclick="switchTab('bulk-generator')" id="tab-btn-bulk-generator" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+            <span>Bulk Key Generator</span>
+          </button>
           <button onclick="switchTab('server-settings')" id="tab-btn-server-settings" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5">
             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
             <span>Server &amp; App Config</span>
@@ -849,6 +853,54 @@
         </div>
       </section>
 
+      <!-- =================================================================== -->
+      <!-- VIEW 7: BULK KEY GENERATOR (OWNER ONLY) -->
+      <!-- =================================================================== -->
+      <section id="view-bulk-generator" class="hidden space-y-6">
+        <div class="prime-card p-6 sm:p-8 max-w-3xl space-y-5">
+          <div class="flex items-center justify-between border-b border-[#f2d8e8] pb-4 flex-wrap gap-2">
+            <h3 class="text-lg font-extrabold gradient-text">BULK KEY GENERATOR</h3>
+            <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-[#fff0f7] border border-[#ffd6e8] text-[#ff5fa2] font-mono">1 Device · Start on First Login</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-[#a06ab5] uppercase tracking-wider mb-2">Quantity</label>
+              <input type="number" id="bulk-count-input" min="1" max="200" value="50" class="prime-input w-full px-4 py-3 text-xs font-mono">
+              <div class="flex gap-2 mt-2">
+                <button type="button" onclick="setBulkCount(1)" class="prime-btn-soft px-3 py-1.5 text-[11px] font-bold">1</button>
+                <button type="button" onclick="setBulkCount(10)" class="prime-btn-soft px-3 py-1.5 text-[11px] font-bold">10</button>
+                <button type="button" onclick="setBulkCount(50)" class="prime-btn-soft px-3 py-1.5 text-[11px] font-bold">50</button>
+                <button type="button" onclick="setBulkCount(100)" class="prime-btn-soft px-3 py-1.5 text-[11px] font-bold">100</button>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-[#a06ab5] uppercase tracking-wider mb-2">Validity</label>
+              <select id="bulk-days-select" class="prime-input w-full px-4 py-3 text-xs font-mono">
+                <option value="1" selected>1 Day</option>
+                <option value="3">3 Days</option>
+                <option value="7">7 Days</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="button" id="btn-bulk-generate" onclick="handleBulkGenerate()" class="prime-btn w-full py-3.5 text-xs tracking-wider uppercase">
+            GENERATE BULK KEYS
+          </button>
+
+          <div id="bulk-result-wrap" class="hidden space-y-3 pt-2">
+            <div class="flex items-center justify-between">
+              <span id="bulk-result-count" class="text-xs font-bold text-emerald-600 font-mono">0 Keys</span>
+            </div>
+            <textarea id="bulk-output-box" rows="10" readonly class="prime-input w-full p-4 text-xs font-mono leading-relaxed"></textarea>
+            <button type="button" id="btn-copy-bulk" onclick="copyBulkKeys()" class="prime-btn-soft w-full py-3 text-xs font-bold text-[#ff5fa2] uppercase tracking-wider">
+              COPY ALL KEYS
+            </button>
+          </div>
+        </div>
+      </section>
+
     </div>
 
   </main>
@@ -1071,7 +1123,7 @@
     // TAB SWITCHER
     // =========================================================================
     function switchTab(tabId) {
-      const views = ['overview', 'create-key', 'manage-keys', 'add-reseller', 'manage-resellers', 'server-settings'];
+      const views = ['overview', 'create-key', 'manage-keys', 'add-reseller', 'manage-resellers', 'server-settings', 'bulk-generator'];
       views.forEach(v => {
         const el = document.getElementById(`view-${v}`);
         const btn = document.getElementById(`tab-btn-${v}`);
@@ -1090,7 +1142,8 @@
         'manage-keys': 'Manage All License Keys',
         'add-reseller': 'Register New Reseller',
         'manage-resellers': 'Manage Reseller Network',
-        'server-settings': 'Server & Application Settings'
+        'server-settings': 'Server & Application Settings',
+        'bulk-generator': 'Bulk Key Generator'
       };
       document.getElementById('page-title').innerText = titles[tabId] || 'Dashboard';
 
@@ -1496,6 +1549,55 @@
       const part1 = Math.random().toString(36).substring(2, 6).toUpperCase();
       const part2 = Math.random().toString(36).substring(2, 6).toUpperCase();
       document.getElementById('gen-key-input').value = `LEGIT-${part1}-${part2}`;
+    }
+
+    function setBulkCount(n) {
+      document.getElementById('bulk-count-input').value = n;
+    }
+
+    async function handleBulkGenerate() {
+      if (!session.isOwner) return;
+      const count = Math.max(1, Math.min(200, parseInt(document.getElementById('bulk-count-input').value, 10) || 1));
+      const days = parseInt(document.getElementById('bulk-days-select').value, 10) || 1;
+      const btn = document.getElementById('btn-bulk-generate');
+
+      btn.disabled = true;
+      btn.innerText = `GENERATING ${count} KEYS...`;
+
+      try {
+        const res = await fetch(`${CONFIG.workerUrl}/admin/add_bulk`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ adminKey: session.key, count, days })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.success) {
+          alert("Error: " + (data.message || "Bulk generation failed"));
+          return;
+        }
+
+        const wrap = document.getElementById('bulk-result-wrap');
+        const box = document.getElementById('bulk-output-box');
+        const label = document.getElementById('bulk-result-count');
+        box.value = (data.keys || []).join("\n");
+        label.innerText = `${(data.keys || []).length} Keys Ready (${days}D · 1 Device)`;
+        wrap.classList.remove('hidden');
+        refreshData();
+      } catch (err) {
+        alert("Worker offline: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.innerText = "GENERATE BULK KEYS";
+      }
+    }
+
+    async function copyBulkKeys() {
+      const box = document.getElementById('bulk-output-box');
+      if (!box.value) return;
+      await navigator.clipboard.writeText(box.value);
+      const btn = document.getElementById('btn-copy-bulk');
+      btn.innerText = "COPIED ALL!";
+      setTimeout(() => { btn.innerText = "COPY ALL KEYS"; }, 1800);
     }
 
     function fillRandomResellerKey() {
