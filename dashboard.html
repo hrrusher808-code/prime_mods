@@ -775,6 +775,17 @@
                   </select>
                 </div>
 
+                <div class="p-3.5 bg-white rounded-2xl border border-[#f2d8e8] flex items-center justify-between">
+                  <div>
+                    <p class="text-xs font-bold text-[#2b2140]">Magic Bullet Switch</p>
+                    <p class="text-[10px] text-[#7a7a90] font-mono">Enable/Disable Magic Bullet</p>
+                  </div>
+                  <select id="setting-enable-magic-bullet" class="prime-input px-2.5 py-1.5 text-xs font-mono text-purple-600 font-bold">
+                    <option value="true">ENABLED</option>
+                    <option value="false">DISABLED</option>
+                  </select>
+                </div>
+
               </div>
             </div>
 
@@ -837,6 +848,17 @@
                   3D CHAMS RULES
                 </label>
                 <textarea id="setting-chams-3d-rules" rows="3" placeholder="Enter 3D Chams Rules Here..." class="prime-input w-full p-3.5 text-xs font-mono"></textarea>
+              </div>
+
+              <!-- Magic Bullet Offsets JSON -->
+              <div class="bg-white p-4 rounded-2xl border border-[#f2d8e8]">
+                <div class="flex items-center justify-between mb-2">
+                  <label class="block text-xs font-bold text-purple-600 uppercase tracking-wider flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-purple-600"></span>
+                    MAGIC BULLET OFFSETS
+                  </label>
+                </div>
+                <textarea id="setting-magic-bullet-offsets" rows="3" placeholder="Enter Magic Bullet Offsets Here..." class="prime-input w-full p-3.5 text-xs font-mono"></textarea>
               </div>
 
               <!-- Aimbot Hips Offsets JSON -->
@@ -1165,6 +1187,7 @@
         if (document.getElementById('setting-enable-chams') && s.enableChams !== undefined) document.getElementById('setting-enable-chams').value = s.enableChams ? 'true' : 'false';
         if (document.getElementById('setting-enable-chams-pink') && s.enableChamsPink !== undefined) document.getElementById('setting-enable-chams-pink').value = s.enableChamsPink ? 'true' : 'false';
         if (document.getElementById('setting-enable-chams-3d') && s.enableChams3d !== undefined) document.getElementById('setting-enable-chams-3d').value = s.enableChams3d ? 'true' : 'false';
+        if (document.getElementById('setting-enable-magic-bullet') && s.enableMagicBullet !== undefined) document.getElementById('setting-enable-magic-bullet').value = s.enableMagicBullet ? 'true' : 'false';
 
         if (document.getElementById('setting-neck-offsets')) {
           let val = s.neckOffsets || '';
@@ -1175,6 +1198,16 @@
             } catch(e) {}
           }
           document.getElementById('setting-neck-offsets').value = val;
+        }
+        if (document.getElementById('setting-magic-bullet-offsets')) {
+          let val = s.magicBulletOffsets || s.magicBulletRules || '';
+          if (val) {
+            try {
+              const parsed = typeof val === 'string' ? JSON.parse(val) : val;
+              val = JSON.stringify(parsed, null, 2);
+            } catch(e) {}
+          }
+          document.getElementById('setting-magic-bullet-offsets').value = val;
         }
         if (document.getElementById('setting-chams-pink-rules')) {
           let val = s.chamsPinkRules || '';
@@ -2181,8 +2214,10 @@
       const enableChams = document.getElementById('setting-enable-chams') ? document.getElementById('setting-enable-chams').value === 'true' : true;
       const enableChamsPink = document.getElementById('setting-enable-chams-pink') ? document.getElementById('setting-enable-chams-pink').value === 'true' : true;
       const enableChams3d = document.getElementById('setting-enable-chams-3d') ? document.getElementById('setting-enable-chams-3d').value === 'true' : true;
+      const enableMagicBullet = document.getElementById('setting-enable-magic-bullet') ? document.getElementById('setting-enable-magic-bullet').value === 'true' : true;
 
       const neckOffsets = document.getElementById('setting-neck-offsets') ? document.getElementById('setting-neck-offsets').value.trim() : '';
+      const magicBulletOffsets = document.getElementById('setting-magic-bullet-offsets') ? document.getElementById('setting-magic-bullet-offsets').value.trim() : '';
       const chamsPinkRules = document.getElementById('setting-chams-pink-rules') ? document.getElementById('setting-chams-pink-rules').value.trim() : '';
       const chams3dRules = document.getElementById('setting-chams-3d-rules') ? document.getElementById('setting-chams-3d-rules').value.trim() : '';
       const bodyOffsets = document.getElementById('setting-body-offsets') ? document.getElementById('setting-body-offsets').value.trim() : '';
@@ -2209,10 +2244,13 @@
               enableFloating: enableFloating,
               enableNeck: enableNeck,
               enableBody: enableBody,
+              enableMagicBullet: enableMagicBullet,
               enableChams: enableChams,
               enableChamsPink: enableChamsPink,
               enableChams3d: enableChams3d,
               neckOffsets: neckOffsets,
+              magicBulletOffsets: magicBulletOffsets,
+              magicBulletRules: magicBulletOffsets,
               chamsPinkRules: chamsPinkRules,
               chams3dRules: chams3dRules,
               bodyOffsets: bodyOffsets

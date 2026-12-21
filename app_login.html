@@ -846,7 +846,7 @@
           try { appVer = window.Android.getAppVersion(); } catch(e){}
         }
 
-        const requiredVersion = statusData.appVersion || "11.0";
+        const requiredVersion = statusData.appVersion || "12.0";
         if (isVersionOlder(appVer, requiredVersion)) {
           showWebUpdateModal(statusData.outdatedMsg, statusData.updateUrl, requiredVersion);
           return;
